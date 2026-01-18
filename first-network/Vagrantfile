@@ -1,0 +1,30 @@
+Vagrant.configure("2") do |config|
+  # Use the standard Ubuntu 20.04 box for all VMs
+  # This image is "Headless" (No GUI), making it fast and light.
+  config.vm.box = "ubuntu/focal64"
+
+  # VM-1 Configuration
+  config.vm.define "vm1" do |subconfig|
+    subconfig.vm.hostname = "vm-1"
+    # Create the Host-Only Network with a static IP
+    # This replaces the manual "Host Network Manager" steps
+    subconfig.vm.network "private_network", ip: "192.168.56.10"
+    
+    subconfig.vm.provider "virtualbox" do |vb|
+      vb.memory = "1024"
+      vb.cpus = 1
+    end
+  end
+
+  # VM-2 Configuration
+  config.vm.define "vm2" do |subconfig|
+    subconfig.vm.hostname = "vm-2"
+    # Assign a different IP on the same network
+    subconfig.vm.network "private_network", ip: "192.168.56.11"
+    
+    subconfig.vm.provider "virtualbox" do |vb|
+      vb.memory = "1024"
+      vb.cpus = 1
+    end
+  end
+end
