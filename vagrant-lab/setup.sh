@@ -1,7 +1,7 @@
 #!/bin/bash
 # 1. Update and install C toolchain
 sudo apt-get update
-sudo apt-get install -y build-essential clangd git curl
+sudo apt-get install -y build-essential clangd git curl valgrind gdb strace htop tmux
 
 # 2. Install Neovim
 curl -LO https://github.com/neovim/neovim/releases/download/stable/nvim-linux-x86_64.tar.gz
@@ -17,3 +17,4 @@ git clone https://github.com/ChrisEOlsen/nvim.git /home/vagrant/.config/nvim
 
 # 5. Fix permissions
 sudo chown -R vagrant:vagrant /home/vagrant/.config/nvim
+
