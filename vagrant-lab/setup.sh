@@ -1,0 +1,19 @@
+#!/bin/bash
+# 1. Update and install C toolchain
+sudo apt-get update
+sudo apt-get install -y build-essential clangd git curl
+
+# 2. Install Neovim
+curl -LO https://github.com/neovim/neovim/releases/download/stable/nvim-linux-x86_64.tar.gz
+sudo rm -rf /opt/nvim
+sudo tar -C /opt -xzf nvim-linux-x86_64.tar.gz
+sudo ln -sf /opt/nvim-linux-x86_64/bin/nvim /usr/local/bin/nvim
+
+# 3. Force remove the directory regardless of contents or mount status
+sudo rm -rf /home/vagrant/.config/nvim
+
+# 4. Clone the repo using HTTPS (No SSH keys required for public repos)
+git clone https://github.com/ChrisEOlsen/nvim.git /home/vagrant/.config/nvim
+
+# 5. Fix permissions
+sudo chown -R vagrant:vagrant /home/vagrant/.config/nvim

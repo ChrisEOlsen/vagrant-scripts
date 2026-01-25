@@ -1,1 +1,8 @@
-.vagrant
+# Vagrant internal files
+.vagrant/
+
+# Log files
+*.log
+
+# Windows-specific junk
+Thumbs.db

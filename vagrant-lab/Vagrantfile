@@ -1,0 +1,10 @@
+Vagrant.configure("2") do |config|
+  config.vm.box = "ubuntu/jammy64"
+  config.ssh.forward_agent = true
+
+  # Code persistence - keep this for your labs!
+  config.vm.synced_folder ".", "/home/vagrant/project"
+
+  # Run the script that clones your repo
+  config.vm.provision "shell", path: "setup.sh"
+end
