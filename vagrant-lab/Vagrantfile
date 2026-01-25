@@ -3,9 +3,18 @@ Vagrant.configure("2") do |config|
   config.ssh.forward_agent = true
   config.vm.network "private_network", ip: "192.168.50.10"
 
-  # Code persistence - keep this for your labs!
+  # Hardware Optimization for Ryzen/32GB RAM
+  config.vm.provider "virtualbox" do |vb|
+    vb.memory = "4096"
+    vb.cpus = 4
+    vb.customize ["modifyvm", :id, "--vram", "128"]
+    # Paravirtualization for better performance
+    vb.customize ["modifyvm", :id, "--paravirtprovider", "kvm"]
+  end
+
+  # Code persistence
   config.vm.synced_folder ".", "/home/vagrant/project"
 
-  # Run the script that clones your repo
+  # Provisioning
   config.vm.provision "shell", path: "setup.sh"
 end

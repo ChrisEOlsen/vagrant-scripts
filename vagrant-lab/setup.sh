@@ -12,7 +12,7 @@ sudo ln -sf /opt/nvim-linux-x86_64/bin/nvim /usr/local/bin/nvim
 # 3. Force remove the directory regardless of contents or mount status
 sudo rm -rf /home/vagrant/.config/nvim
 
-# 4. Clone the repo using HTTPS (No SSH keys required for public repos)
+# 4. Clone the repo using HTTPS
 git clone https://github.com/ChrisEOlsen/nvim.git /home/vagrant/.config/nvim
 
 # 5. Fix permissions
@@ -27,3 +27,7 @@ EOF
 
 # 7. Finalize permissions for home directory
 sudo chown -R vagrant:vagrant /home/vagrant/
+
+# 8. Speed up SSH (Disable DNS lookups to stop input lag)
+sudo sed -i 's/#UseDNS yes/UseDNS no/' /etc/ssh/sshd_config
+sudo systemctl restart ssh
