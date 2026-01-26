@@ -1,7 +1,7 @@
 #!/bin/bash
 # 1. Update and install C toolchain + Clipboard support
 sudo apt-get update
-sudo apt-get install -y build-essential clangd git curl valgrind gdb strace htop tmux xclip
+sudo apt-get install -y build-essential cmake clangd git curl valgrind gdb strace htop tmux xclip
 
 # 2. Install Neovim
 curl -LO https://github.com/neovim/neovim/releases/download/stable/nvim-linux-x86_64.tar.gz
